@@ -1,0 +1,67 @@
+﻿@model OnlineCV.Models.CVViewModel
+
+<section class="hero">
+    <img src="~/images/profile.jpg" class="profile-img" alt="Profile Photo" />
+    <h1>@Model.FullName</h1>
+    <p>@Model.Title</p>
+</section>
+
+<section>
+    <h2>About Me</h2>
+    <p>@Model.AboutMe</p>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <h3>Languages</h3>
+    <ul>
+        @foreach (var item in Model.Languages)
+        {
+            <li>@item</li>
+        }
+    </ul>
+
+    <h3>Frameworks</h3>
+    <ul>
+        @foreach (var item in Model.Frameworks)
+        {
+            <li>@item</li>
+        }
+    </ul>
+
+    <h3>Tools</h3>
+    <ul>
+        @foreach (var item in Model.Tools)
+        {
+            <li>@item</li>
+        }
+    </ul>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    @foreach (var project in Model.Projects)
+    {
+        <div class="project-card">
+            <h3>@project.Name</h3>
+            <p>@project.Description</p>
+            <p><strong>Tech:</strong> @project.TechStack</p>
+            <a href="@project.GitHubLink" target="_blank">View on GitHub</a>
+        </div>
+    }
+</section>
+
+<section>
+    <h2>Education</h2>
+    <p>@Model.Degree</p>
+    <p>@Model.Institution</p>
+    <p>Expected Graduation: @Model.GraduationYear</p>
+</section>
+
+<section>
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:@Model.Email">@Model.Email</a></p>
+    <p><a href="@Model.LinkedIn">LinkedIn</a></p>
+    <p><a href="@Model.GitHub">GitHub</a></p>
+    <p><a href="/cv.pdf" download>Download PDF CV</a></p>
+</section>
